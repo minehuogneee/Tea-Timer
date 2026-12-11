@@ -25,9 +25,11 @@ button{font-family:inherit;border:0;cursor:pointer;-webkit-appearance:none;appea
 <body>
 <main class="app">
 <style>
-.app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));--b:clamp(44px,calc((100svh - 270px) / 6.4),64px);--r:min(206px,calc(100vw - 2 * var(--b) - 64px))}
+.app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));--b:clamp(44px,calc((100svh - 290px) / 6.4),64px);--r:min(206px,calc(100vw - 2 * var(--b) - 64px))}
 h1{margin:0;font-size:34px;line-height:1.2;font-weight:700}
+header{text-align:center;margin-top:20px}
 .sub{margin:4px 0 0;font-size:15px;color:var(--mu)}
+.credit{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.3px;color:var(--mu)}
 .row{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .col{display:flex;flex-direction:column;align-items:center;gap:10px;width:calc(var(--b) + 4px)}
 .ct{font-size:12px;font-weight:600;letter-spacing:.6px;color:var(--mu)}
@@ -44,6 +46,14 @@ h1{margin:0;font-size:34px;line-height:1.2;font-weight:700}
 .hint.done{color:var(--wm)}
 .tip{margin:0;text-align:center;font-size:12px;color:var(--mu);line-height:1.4}
 .tip[hidden]{display:none}
+@media (orientation:landscape) and (max-height:520px){
+.app{--b:clamp(40px,calc((100svh - 190px) / 3.4),56px);--r:min(206px,calc(100svh - 130px))}
+header{margin-top:4px}
+h1{font-size:26px}
+.sub{margin-top:2px;font-size:14px}
+.col{display:grid;grid-template-columns:repeat(2,var(--b));grid-template-rows:auto repeat(3,var(--b));gap:10px;width:auto;justify-content:center}
+.ct{grid-column:1/-1;text-align:center}
+}
 </style>
 <header>
 <h1>Tea Timer</h1>
@@ -61,6 +71,7 @@ h1{margin:0;font-size:34px;line-height:1.2;font-weight:700}
 <button class="stop" id="stop" hidden>Dừng</button>
 <div class="hint" id="hint">Chạm một mốc để bắt đầu</div>
 </div>
+<div class="credit">idea by trienpm</div>
 </div>
 <div class="col" id="cr"><div class="ct">PHÚT</div></div>
 </section>
@@ -68,7 +79,7 @@ h1{margin:0;font-size:34px;line-height:1.2;font-weight:700}
 </main><script>
 (function(){
 var C=565.49,AC='#A8C97F',WM='#E8875E';
-var secs=[5,15,20,25,30,40].map(function(s){return[s,s+'s',s+' giây']});
+var secs=[15,20,25,30,40,45].map(function(s){return[s,s+'s',s+' giây']});
 var mins=[[60,'1p','1 phút'],[90,'1p30','1 phút 30 giây'],[120,'2p','2 phút'],[180,'3p','3 phút'],[240,'4p','4 phút'],[300,'5p','5 phút']];
 var $=function(i){return document.getElementById(i)};
 var total=30,remaining=30,running=false,finished=false,endAt=0,iv=null,ctx=null,wl=null,btns=[];
