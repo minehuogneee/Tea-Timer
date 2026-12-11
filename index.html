@@ -13,6 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400&display=swap">
 <style>
 :root{--bg:#0E1A11;--tx:#F1EFE2;--mu:#9DB497;--bt:#1D2E21;--tr:#223527;--ac:#A8C97F;--wm:#E8875E;--sb:#3A2418;--st:#F0A07A;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -28,7 +31,7 @@ button{font-family:inherit;border:0;cursor:pointer;-webkit-appearance:none;appea
 .app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));--b:clamp(44px,calc((100svh - 290px) / 6.4),64px);--r:min(206px,calc(100vw - 2 * var(--b) - 64px))}
 h1{margin:0;font-size:34px;line-height:1.2;font-weight:700}
 header{text-align:center;margin-top:40px}
-.sub{margin:4px 0 0;font-size:15px;color:var(--mu)}
+.sub{margin:2px 0 0;font-family:"Dancing Script","Snell Roundhand","Apple Chancery",cursive;font-style:normal;font-weight:400;font-size:24px;line-height:1.25;letter-spacing:1.5px;color:var(--mu)}
 .credit{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.3px;color:var(--mu)}
 .row{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .col{display:flex;flex-direction:column;align-items:center;gap:10px;width:calc(var(--b) + 4px)}
@@ -50,14 +53,14 @@ header{text-align:center;margin-top:40px}
 .app{--b:clamp(40px,calc((100svh - 190px) / 3.4),56px);--r:min(206px,calc(100svh - 130px))}
 header{margin-top:4px}
 h1{font-size:26px}
-.sub{margin-top:2px;font-size:14px}
+.sub{margin-top:0;font-size:20px}
 .col{display:grid;grid-template-columns:repeat(2,var(--b));grid-template-rows:auto repeat(3,var(--b));gap:10px;width:auto;justify-content:center}
 .ct{grid-column:1/-1;text-align:center}
 }
 </style>
 <header>
 <h1>Tea Timer</h1>
-<p class="sub">Chọn thời gian pha trà</p>
+<p class="sub">Tâm tĩnh thì trà thơm</p>
 </header>
 <section class="row">
 <div class="col" id="cl"><div class="ct">GIÂY</div></div>
